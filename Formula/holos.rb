@@ -5,15 +5,15 @@
 class Holos < Formula
   desc "Holos CLI"
   homepage "https://holos.run"
-  version "0.109.1"
+  version "0.110.0"
 
   depends_on "helm" => :optional
   depends_on "kubectl" => :optional
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/holos-run/holos/releases/download/v0.109.1/holos_Darwin_x86_64.tar.gz"
-      sha256 "75dd22215023c7b68ccf04bbb12bc7f9818fdce2aca2e8d9b66128b5593fc2c3"
+      url "https://github.com/holos-run/holos/releases/download/v0.110.0/holos_Darwin_x86_64.tar.gz"
+      sha256 "cbb8be639a1a394d58d45fb32b040339b558a57e257fc107bf47748a81fd69be"
 
       define_method(:install) do
         bin.install "holos"
@@ -26,8 +26,8 @@ class Holos < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/holos-run/holos/releases/download/v0.109.1/holos_Darwin_arm64.tar.gz"
-      sha256 "69b64f0e7a768fc31357d6ede045887806b7e62c8c103e1eb5144b05b8e3136e"
+      url "https://github.com/holos-run/holos/releases/download/v0.110.0/holos_Darwin_arm64.tar.gz"
+      sha256 "2292e98558e9fecaff164a06403f9a1f0e403e610932dc9645560153e63b6a9b"
 
       define_method(:install) do
         bin.install "holos"
@@ -43,8 +43,8 @@ class Holos < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/holos-run/holos/releases/download/v0.109.1/holos_Linux_x86_64.tar.gz"
-      sha256 "c20def49bd12ba7cc0b55064d06e49dec7ca29fa62ae2b4adc01f6f82c52d1e5"
+      url "https://github.com/holos-run/holos/releases/download/v0.110.0/holos_Linux_x86_64.tar.gz"
+      sha256 "e7f120119b9e833661c10450df43c9c8b2472da8fb5c6c02ae3d02c11de458af"
       define_method(:install) do
         bin.install "holos"
         bash_output = Utils.safe_popen_read(bin/"holos", "completion", "bash")
@@ -56,8 +56,8 @@ class Holos < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/holos-run/holos/releases/download/v0.109.1/holos_Linux_arm64.tar.gz"
-      sha256 "75fcda7a63d0388af68c6933761e53c6c92a78795097b79561d4d545c76f2a28"
+      url "https://github.com/holos-run/holos/releases/download/v0.110.0/holos_Linux_arm64.tar.gz"
+      sha256 "72639605f5d8d4f103700df9b1913ec8e8daf3838e0a94a3781192b37eea0126"
       define_method(:install) do
         bin.install "holos"
         bash_output = Utils.safe_popen_read(bin/"holos", "completion", "bash")
